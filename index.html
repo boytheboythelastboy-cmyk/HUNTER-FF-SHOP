@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUNTER SHOP | Trusted Digital Marketplace</title>
+<link rel="icon" href="logo.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff}
+header{position:sticky;top:0;background:#111;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #7c3aed;z-index:10}
+.logo{font-size:24px;font-weight:900}.logo span{color:#a855f7}
+.cart-btn{background:#7c3aed;color:#fff;border:0;padding:10px 18px;border-radius:30px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:60px 20px;background:radial-gradient(circle at top,#4c1d95,#0a0a0a 65%)}
+.hero img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid #a855f7;box-shadow:0 0 35px #7c3aed;margin-bottom:20px}
+.hero h1{font-size:42px;line-height:1.1}.hero h1 span{color:#a855f7}
+.hero p{color:#c0c0c0;max-width:650px;margin:18px auto;font-size:17px}
+.btn{background:#7c3aed;color:#fff;padding:14px 28px;border-radius:30px;border:0;font-weight:bold;cursor:pointer;margin:5px}
+.btn2{background:transparent;border:2px solid #a855f7;color:#fff}
+section{padding:50px 5%}
+h2{text-align:center;font-size:32px;margin-bottom:30px}h2 span{color:#a855f7}
+.cats,.products,.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#151515;border:1px solid #333;border-radius:18px;padding:22px;text-align:center;transition:.3s}
+.card:hover{border-color:#a855f7;transform:translateY(-5px);box-shadow:0 0 25px #7c3aed66}
+.card .icon{font-size:45px}
+.filters{text-align:center;margin-bottom:25px}
+.filters button{background:#1a1a1a;color:#fff;border:1px solid #7c3aed;padding:9px 18px;border-radius:30px;margin:4px;cursor:pointer}
+.filters button.active{background:#7c3aed}
+.product img{width:100%;height:160px;object-fit:cover;border-radius:12px;background:#222}
+.price{color:#a855f7;font-size:24px;font-weight:900;margin:10px}
+.stock{color:#22c55e;font-weight:bold;font-size:14px}
+.details{color:#c0c0c0;font-size:14px;margin:8px 0;line-height:1.5}
+footer{background:#111;text-align:center;padding:30px;color:#aaa;border-top:1px solid #333}
+.whatsapp{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;padding:15px 20px;border-radius:50px;text-decoration:none;font-weight:bold;z-index:20}
+#cartBox{display:none;position:fixed;inset:0;background:#000c;z-index:30;padding:20px}
+.cart-content{background:#151515;max-width:500px;margin:60px auto;padding:25px;border-radius:18px;border:1px solid #7c3aed}
+.cart-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #333}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:10px">
+    <img src="logo.jpg" style="width:45px;height:45px;border-radius:50%;object-fit:cover;border:2px solid #a855f7">
+    <div class="logo">HUNTER<span> SHOP</span></div>
+  </div>
+  <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+</header>
+
+<div class="hero">
+  <img src="logo.jpg">
+  <h1>YOUR TRUSTED<br><span>DIGITAL MARKETPLACE</span></h1>
+  <p>Buy premium social media accounts and gaming accounts at affordable prices. Fast delivery, secure transactions, and reliable customer support.</p>
+  <button class="btn" onclick="filterProducts('social')">📱 Social Media Accounts</button>
+  <button class="btn btn2" onclick="filterProducts('gaming')">🎮 Gaming Accounts</button>
+</div>
+
+<section>
+  <h2>SHOP BY <span>CATEGORY</span></h2>
+  <div class="cats">
+    <div class="card"><div class="icon">📸</div><h3>Instagram</h3><p class="details">Followers • Aged • Verified</p></div>
+    <div class="card"><div class="icon">🎵</div><h3>TikTok</h3><p class="details">Followers • Live Enabled</p></div>
+    <div class="card"><div class="icon">▶️</div><h3>YouTube</h3><p class="details">Subscribers • Monetized</p></div>
+    <div class="card"><div class="icon">🔥</div><h3>Free Fire</h3><p class="details">Evo Guns • Bundles • Emotes</p></div>
+    <div class="card"><div class="icon">🪖</div><h3>PUBG Mobile</h3><p class="details">Skins • Level • RP</p></div>
+    <div class="card"><div class="icon">⚽</div><h3>EA Sports FC</h3><p class="details">Coins • Players • Level</p></div>
+  </div>
+</section>
+
+<section id="shop">
+  <h2>🔥 ACCOUNTS <span>FOR SALE</span></h2>
+  <div class="filters">
+    <button class="active" onclick="filterProducts('all',this)">All</button>
+    <button onclick="filterProducts('social',this)">Social Media</button>
+    <button onclick="filterProducts('gaming',this)">Gaming</button>
+  </div>
+  <div class="products" id="products"></div>
+</section>
+
+<section>
+  <h2>WHY <span>TRUST US?</span></h2>
+  <div class="trust">
+    <div class="card"><div class="icon">🔐</div><h3>Secure Payment</h3><p class="details">Safe and secure transactions</p></div>
+    <div class="card"><div class="icon">⚡</div><h3>Fast Delivery</h3><p class="details">Instant delivery after payment</p></div>
+    <div class="card"><div class="icon">✅</div><h3>Verified Listings</h3><p class="details">Every account checked before sale</p></div>
+    <div class="card"><div class="icon">🛡️</div><h3>Replacement Policy</h3><p class="details">Replacement if login fails on delivery</p></div>
+    <div class="card"><div class="icon">💬</div><h3>24/7 Support</h3><p class="details">WhatsApp support anytime</p></div>
+  </div>
+</section>
+
+<footer>
+  <img src="logo.jpg" style="width:70px;height:70px;border-radius:50%;object-fit:cover">
+  <h3>HUNTER SHOP</h3>
+  <p>Premium Accounts • Fast Delivery • Trusted Seller</p>
+  <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/27714152204" target="_blank">💬 WhatsApp Us</a>
+
+<div id="cartBox">
+  <div class="cart-content">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3 style="margin:15px 0">Total: R<span id="total">0</span></h3>
+    <button class="btn" style="width:100%" onclick="checkout()">Checkout on WhatsApp</button>
+    <button class="btn btn2" style="width:100%" onclick="closeCart()">Close</button>
+  </div>
+</div>
+
+<script>
+const WHATSAPP = "27714152204";
+const products = [
+ {name:"Free Fire Stacked Account",cat:"gaming",details:"Level 68 • 5 Evo Guns • Rare Bundles • OG Emotes",price:850,img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"},
+ {name:"PUBG Mobile Account",cat:"gaming",details:"Level 72 • Glacier M416 • 40+ Mythics",price:1200,img:"https://images.unsplash.com/photo-1552820728-b15a04b8b773?w=600"},
+ {name:"Instagram 50K Followers",cat:"social",details:"50K Real Followers • Aged 2020 • Full Access",price:650,img:"https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=600"},
+ {name:"TikTok 100K Followers",cat:"social",details:"100K Followers • Live Enabled • Full Access",price:900,img:"https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600"},
+ {name:"Fortnite Stacked Account",cat:"gaming",details:"200+ Skins • Rare Pickaxes • Full Access",price:1500,img:"https://images.unsplash.com/photo-1587095951601-b9a924a3fda0?w=600"},
+ {name:"YouTube Monetized Channel",cat:"social",details:"10K Subs • Monetized • AdSense Ready",price:2000,img:"https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600"}
+];
+let cart=[];
+function render(list=products){
+ document.getElementById('products').innerHTML=list.map(p=>`
+  <div class="card product">
+    <img src="${p.img}">
+    <h3 style="margin-top:15px">${p.name}</h3>
+    <p class="details">${p.details}</p>
+    <p class="stock">● In Stock</p>
+    <div class="price">R${p.price}</div>
+    <button class="btn" onclick="addToCart('${p.name}',${p.price})">🛒 Add to Cart</button>
+  </div>`).join('');
+}
+function filterProducts(cat,btn){
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ render(cat==='all'?products:products.filter(p=>p.cat===cat));
+ document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+function addToCart(name,price){cart.push({name,price});document.getElementById('count').innerText=cart.length;alert(name+" added to cart ✅")}
+function openCart(){
+ document.getElementById('cartBox').style.display='block';
+ document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>`<div class="cart-item"><span>${i.name}</span><b>R${i.price}</b></div>`).join(''):'<p>Cart is empty</p>';
+ document.getElementById('total').innerText=cart.reduce((a,b)=>a+b.price,0);
+}
+function closeCart(){document.getElementById('cartBox').style.display='none'}
+function checkout(){
+ if(!cart.length) return alert("Cart is empty");
+ let msg="Hello HUNTER SHOP, I want to buy:%0A"+cart.map(i=>"- "+i.name+" R"+i.price).join("%0A")+"%0ATotal: R"+cart.reduce((a,b)=>a+b.price,0);
+ window.open(`https://wa.me/${WHATSAPP}?text=${msg}`);
+}
+render();
+</script>
+</body>
+</html>
